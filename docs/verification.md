@@ -11,7 +11,7 @@ sha256sum -c SHA256SUMS
 python qa/build.py
 ```
 
-单页位于 `proof/Optical-Glass-Playground.html`。v1.0.0 的单页为 97,109 字节，SHA-256 为 `291221d1b020709ef15a164450c0afabf35868ee8cfdead3ac9e16fec0313819`。它把 CSS、JS 嵌入演示页，方便离线复核；接入项目时仍应使用两个独立原文件。
+单页位于 `proof/Optical-Glass-Playground.html`。v1.0.1 的单页为 97,109 字节，SHA-256 为 `291221d1b020709ef15a164450c0afabf35868ee8cfdead3ac9e16fec0313819`。它把 CSS、JS 嵌入演示页，方便离线复核；接入项目时仍应使用两个独立原文件。构建时还会在同目录输出 `LICENSE`、`NOTICE`；对外分发工作台时保留这两份声明及对应源码。
 
 Windows PowerShell 也可用 `Get-FileHash -Algorithm SHA256 .\optical-glass\*` 对照仓库中的清单。若将两文件复制到应用中的 `vendor/optical-glass/`，可从 `vendor/` 执行 `sha256sum -c /path/to/optical-glass/SHA256SUMS`。校验在压缩或打包之前进行。
 

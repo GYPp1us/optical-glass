@@ -1,0 +1,19 @@
+Optical Glass 1.0.1
+Copyright (C) 2026 Optical Glass contributors
+Source: https://github.com/GYPp1us/optical-glass/tree/v1.0.1
+SPDX-License-Identifier: GPL-2.0-only
+
+This release, including optical-glass/material.css and
+optical-glass/optical-glass.js, is free software: you can redistribute it
+and/or modify it under the terms of the GNU General Public License as
+published by the Free Software Foundation, version 2 only.
+
+Optical Glass is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License
+in LICENSE for details.
+
+The runtime files are provided as editable source, not minified output.
+Their SHA-256 digests are listed in SHA256SUMS. The demo artwork is
+generated locally by index.html. External testing tools and system fonts
+are not included in this distribution.

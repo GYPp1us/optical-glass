@@ -1,4 +1,4 @@
-# Optical Glass 1.0.0 · 光学材质
+# Optical Glass 1.0.1 · 光学材质
 
 一个页面共用一张 WebGL 画布。材质负责光照、折射和镜片位移，宿主保留原生文字、图标、焦点、业务状态与事件。只需两份静态文件，合计 **48,689 字节**，运行时无需构建、网络服务或第三方库。
 
@@ -7,14 +7,20 @@
 - **更新**：在应用中记录来源仓库、标签及完整提交号。用 [SHA256SUMS](SHA256SUMS) 复核两份文件，避免只有一端、一个文件或 PWA 缓存更新。
 
 ```sh
-git clone --branch v1.0.0 https://github.com/GYPp1us/optical-glass.git
+git clone --branch v1.0.1 https://github.com/GYPp1us/optical-glass.git
 cd optical-glass
 git rev-parse HEAD
 sha256sum -c SHA256SUMS
-git archive --format=zip --output=../optical-glass-1.0.0.zip HEAD optical-glass SHA256SUMS
+git archive --format=zip --output=../optical-glass-1.0.1.zip HEAD optical-glass SHA256SUMS LICENSE NOTICE
 ```
 
-源自独立光学实验版本 `9a32b4a30c2ad2bf2f23d633cf994d57ce2a4da6`，运行时与演示源码按原字节引入。本仓供项目内部使用，未附加开源许可。
+源自独立光学实验版本 `9a32b4a30c2ad2bf2f23d633cf994d57ce2a4da6`，运行时与演示源码按原字节引入。
+
+## 许可与来源
+
+自 **v1.0.1** 起，本项目采用 [GNU 通用公共许可证第 2 版](LICENSE)（`GPL-2.0-only`，仅第 2 版）。[NOTICE](NOTICE) 记录来源、适用文件与许可声明。标签 v1.0.0 保留原状；两版的运行时和演示源码逐字节相同。
+
+接入时使用 v1.0.1 或其对应提交。随应用分发时一并保留许可证全文、版权及来源声明，并遵守 GPLv2 对修改标识、对应源代码及结合作品分发的要求。运行时的 JS、CSS 即可编辑源文件，不依赖第三方构建产物。
 
 ## 两分钟走完一条真实路径
 
