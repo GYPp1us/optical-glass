@@ -1,0 +1,34 @@
+{
+  "sources": {
+    "families.json": "2257569cc6ea2d99a7172bbaf270428bb930de901cdec1e9a4f862f65c374f68",
+    "material-index.csv": "5e766451765d08ba6da0cec6e43741d5a5609005bee76a0b5bc23812de7deffc"
+  },
+  "base": {
+    "views": {
+      "desktop-light": 4151,
+      "phone-light": 3508
+    },
+    "scenes": 112,
+    "total": 7659,
+    "placement": {
+      "自身": 1672,
+      "上层": 5987
+    }
+  },
+  "all": {
+    "views": {
+      "desktop-light": 4151,
+      "phone-light": 3508,
+      "narrow-light": 1272,
+      "phone-dark": 1273,
+      "wide-light": 1343,
+      "redraw": 54
+    },
+    "scenes": 182,
+    "total": 11601,
+    "placement": {
+      "自身": 2654,
+      "上层": 8947
+    }
+  }
+}

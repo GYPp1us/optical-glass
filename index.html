@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>光学工作台 · Optical Glass</title>
+<link rel="stylesheet" href="optical-glass/material.css">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden}
+body{--serif:"Times New Roman","Noto Serif CJK SC","Source Han Serif SC","Songti SC",serif;--sans:system-ui,"PingFang SC","Noto Sans CJK SC",sans-serif;font:15px/1.62 var(--sans);-webkit-font-smoothing:antialiased;--gutter:clamp(16px,4vw,62px);--panel:300px;--bar:70px}
+h1,h2,h3,p,figure,ul,dl,dd{margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button:where(:not([data-surface],[aria-pressed],[aria-current])){border:0;background:none;cursor:pointer}
+:where([data-glass-group]) button{border:0;cursor:pointer}
+button[data-surface]{cursor:pointer}
+button,a{touch-action:manipulation}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+svg{width:20px;height:20px;flex:none;display:block;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+a{color:var(--mat-active);text-underline-offset:4px}
+button:not([data-surface]):not([aria-pressed]):hover,a:hover{color:var(--mat-active)}
+b,strong{font-weight:620}
+small,.muted{font-size:13px;color:var(--mat-muted)}
+h1,h2{font-family:var(--serif);font-weight:600;letter-spacing:.015em;line-height:1.3}
+h1{font-size:clamp(28px,2.75vw,42px)}h2{font-size:24px}
+h3{font-weight:630;font-size:16px}
+label,output{font-size:14px}
+output{font-variant-numeric:tabular-nums}
+input,textarea{min-width:0;accent-color:var(--mat-active)}
+.shell{height:100%;max-width:1430px;padding:env(safe-area-inset-top) var(--gutter) max(12px,env(safe-area-inset-bottom));margin:auto;display:grid;grid-template-rows:var(--bar) minmax(0,1fr) auto}
+.top,.pair,.bottom,.between,.entry,.foot,.chips,.actions{display:flex;align-items:center;gap:12px}
+.top,.between,.bottom,.entry,.foot{justify-content:space-between}
+.top{border-bottom:1px solid var(--mat-line)}
+.brand{font-size:16px;font-weight:630;letter-spacing:.05em;gap:10px}
+.brand svg{width:32px;height:32px;stroke-width:1.35;color:var(--mat-active)}
+.roman{font:italic 17px/1 var(--serif);letter-spacing:0}
+.brand .roman{border-left:1px solid var(--mat-line);padding-left:15px;margin-left:5px;color:var(--mat-muted)}
+.engine{font-size:12px;color:var(--mat-muted);font-variant-numeric:tabular-nums}
+.top [data-surface="ceramic"]{font-size:14px;min-height:38px;padding:0 14px;border-radius:22px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) var(--panel);gap:clamp(16px,2.3vw,34px);min-height:0}
+.stage.closed{grid-template-columns:minmax(0,1fr)}
+main,.side{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--mat-line) transparent}
+main{margin:0 -12px;padding:0 12px}
+main:focus{outline:none}
+.page{padding:clamp(22px,3.55vh,40px) 2px 18px}
+.heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 3px 23px}
+.sub{margin-top:7px;font-size:14px;color:var(--mat-muted)}
+.heading .sub{margin-top:6px}
+.hint{color:var(--mat-muted);font-size:13px}
+.ink{color:var(--mat-active)}
+.icon-btn{border-radius:50%;width:38px;height:38px}
+.icon-btn:hover{background:var(--mat-wash)}
+.model{display:grid;grid-template-columns:minmax(270px,1fr) minmax(285px,1.1fr);gap:18px;align-items:start}
+.editor,.panel,.state-card,.doc-card,.dense-row{padding:24px;min-width:0}
+.editor{display:grid;gap:19px}
+.title-row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.field{display:grid;gap:7px;min-width:0;font-weight:580}
+.field input,.field textarea{width:100%;font-weight:400;font-size:16px;line-height:1.66}
+.field textarea{resize:vertical;min-height:116px;max-height:260px}
+.field small{font-weight:400}
+.format{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.choices{font-size:14px;width:100%}
+.choices button{min-width:0;padding:0 9px;flex:1 1 0;font-size:14px}
+.choices.slim{width:auto;--mat-track:15px;--mat-inset:3px}
+.slim button{padding:0 13px;min-height:34px}
+.actions{gap:9px;justify-content:flex-end;flex-wrap:wrap}
+.actions button{font-size:14px}
+.actions button[data-primary]{min-width:108px}
+.sep{border-top:1px solid var(--mat-line);padding-top:17px}
+.preview{display:grid;gap:12px;min-width:0}
+.art{--mat-radius:20px;--mat-inset:11px;align-self:start;min-width:0;margin:0}
+.art-button{display:block;padding:0;width:100%;cursor:zoom-in}
+.art img{width:100%;height:auto;display:block}
+.art [data-frame-tools]{font-size:13px;line-height:1.3;gap:10px}
+[data-frame-tools] button{min-height:30px;color:inherit;padding:0 4px}
+[data-frame-tools] button:hover{color:white!important;text-decoration:underline;text-underline-offset:3px}
+[data-frame-tools] svg{height:16px;width:16px}
+.data-line{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:0 6px}
+.data-line strong{font-size:15px}
+.prints{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding:0 3px}
+.thumb{display:block;min-width:0;padding:5px;border-radius:10px;background:var(--mat-face)}
+.thumb img{display:block;width:100%;height:auto}
+.thumb[aria-pressed="true"]{box-shadow:0 0 0 2px var(--mat-active)}
+.tag{font-size:13px}
+.description{padding:0 4px;max-width:56ch;color:var(--mat-muted);font-size:14px}
+.side{padding:clamp(23px,3.8vh,41px) 6px 20px;margin:0 -6px}
+.panel{--mat-radius:24px;padding:22px;display:grid;gap:19px}
+.panel h2{font:620 18px/1.4 var(--sans);letter-spacing:0}
+.panel .heading{margin:0;align-items:center}
+.text-btn{padding:2px 3px;min-height:32px;color:var(--mat-active);font-size:13px}
+.controls{display:grid;gap:8px}
+.controls>span,.controls label,.label{font-size:13px;font-weight:560}
+.swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:2px 0}
+.swatches button{padding:0;aspect-ratio:1;border-radius:50%;height:auto;position:relative;background:var(--swatch);box-shadow:0 0 0 1px rgb(0 0 0 /.08) inset}
+.swatches button[aria-pressed="true"]{outline:2px solid var(--mat-active);outline-offset:2px}
+.swatches button[aria-pressed="true"]::before{content:"";width:9px;height:5px;border:solid white;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg);filter:drop-shadow(0 1px 1px #343434)}
+.custom{display:flex;align-items:center;gap:6px;color:var(--mat-muted);cursor:pointer;font-variant-numeric:tabular-nums;min-height:32px}
+.custom input{width:24px;height:24px;appearance:none;-webkit-appearance:none;background:none;border:0;padding:0;cursor:pointer}
+.custom input::-webkit-color-swatch-wrapper{padding:2px}.custom input::-webkit-color-swatch{border-radius:50%;border:1px solid var(--mat-line)}
+input[type="range"]{display:block;margin:0;width:100%;height:24px;cursor:ew-resize}
+.panel .fineprint{font-size:12px;color:var(--mat-muted);line-height:1.6;min-height:3.2em}
+.panel .controls[aria-disabled="true"]{color:var(--mat-muted)}
+.foot{justify-content:center;padding:14px 0 0}
+.dock{--mat-track:35px;--mat-inset:5px;width:min(465px,100%);box-shadow:0 8px 20px -11px var(--mat-shadow)}
+.dock button{flex:1 1 0;flex-direction:column;min-width:0;min-height:58px;gap:4px;font-size:12px;line-height:1.25;padding:4px 1px;letter-spacing:.04em}
+.dock button svg{width:22px;height:22px}
+.dock button[aria-current="page"] svg{stroke-width:2.1}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.list-view{height:100%;display:grid;grid-template-rows:auto auto minmax(0,1fr);padding-bottom:0}
+.list-head{padding:0 3px 16px}
+.list-head .choices{width:min(285px,70%);--mat-track:15px}
+#rows{min-height:0;overflow:auto;scrollbar-width:thin;padding:2px 2px 10px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain;scrollbar-color:var(--mat-line) transparent}
+.dense-row{--mat-radius:19px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 18px;min-height:86px;flex:none;width:100%;text-align:left;white-space:normal;line-height:1.4;font-weight:400}
+.dense-row .num{font:italic 21px var(--serif);color:var(--mat-muted);min-width:25px}
+.dense-row img{width:76px;height:auto;flex:none}
+.dense-row .name{flex:1;display:grid;gap:4px;min-width:0}
+.dense-row strong{font-size:15px}
+.dense-row .type{font-size:13px;color:var(--mat-muted);text-align:right}
+.dense-row svg{width:18px;height:18px;color:var(--mat-muted)}
+.states{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.state-card,.doc-card{display:grid;gap:18px;align-content:start}
+.signal-table>div,.doc-line{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--mat-line)}
+.signal-table>div:first-child,.doc-line:first-child{border:0;padding-top:0}
+.signal-table>div:last-child,.doc-line:last-child{padding-bottom:0}
+.signal-table [data-signal]{white-space:nowrap}
+.state-card pre,.doc-card code{font:13px/1.65 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.doc-line span{width:60%;font-size:14px;color:var(--mat-muted)}
+.doc-line strong{font-size:14px}
+.demo-switch{padding:10px 0;min-width:48px}
+.demo-switch button{display:block}
+dialog{color:var(--mat-ink);padding:25px;width:min(450px,calc(100% - 28px));max-height:calc(100% - 32px);overflow:visible}
+dialog .dialog-content{display:grid;gap:19px;overflow:auto;max-height:calc(100vh - 115px);padding:7px;margin:-7px}
+dialog h2{font-size:22px}
+dialog p{line-height:1.75}
+dialog.bottom-sheet{margin:auto auto max(env(safe-area-inset-bottom),14px);width:min(500px,calc(100% - 22px))}
+#popover{position:fixed;inset:auto;margin:0;width:min(255px,calc(100% - 28px));padding:19px;--mat-sheet:21px}
+#popover .dialog-content{gap:12px}
+dialog.photo{width:min(875px,calc(100% - 36px),105vh)}
+dialog.photo img{width:100%;height:auto;object-fit:contain}
+dialog[open]{display:block}
+dialog:not([open]){display:none}
+.dialog-content dl{display:grid;grid-template-columns:6em minmax(0,1fr);gap:8px}
+.dialog-content dt{color:var(--mat-muted)}
+.dialog-content dd{overflow-wrap:anywhere;text-align:end}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--mat-focus);outline-offset:2px}
+[data-glass-group] button:focus-visible{outline-offset:-3px}
+.swatches button:focus-visible{outline-offset:4px;outline-width:3px}
+[data-frame-tools] button:focus-visible{outline-color:white}
+@media(min-width:1250px){.stage.closed .model{grid-template-columns:1fr 1.18fr}.stage.closed .page{max-width:1090px;margin:auto}}
+@media(max-width:1180px){body{--panel:263px}.model{grid-template-columns:1fr 1fr;gap:14px}.panel,.editor{padding:19px;gap:16px}.heading{margin-bottom:19px}.data-line{flex-wrap:wrap;gap:5px}.gallery,.states{gap:14px}.actions button{padding-inline:13px}}
+@media(min-width:901px) and (max-width:1050px){.stage:not(.closed) .model,.stage:not(.closed) .states{grid-template-columns:1fr}.stage:not(.closed) .gallery{grid-template-columns:1fr}.page{max-width:720px;margin:auto}}
+@media(max-width:900px){
+  body{--bar:64px}
+  .stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:0}
+  .stage.closed{grid-template-rows:minmax(0,1fr)}
+  .side{grid-row:1;max-height:min(50vh,430px);padding:14px 6px 12px}
+  .panel{grid-template-columns:1fr 1fr;gap:15px 25px;padding:18px}
+  .panel .heading,.panel .fineprint,.panel .theme-block{grid-column:1/-1}
+  .panel .theme-block{display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .theme-block .between{flex:none;gap:13px}.swatches{width:min(265px,52%);gap:9px}
+  .panel .controls.sep{padding-top:10px}
+  .stage:not(.closed) main{grid-row:2}
+  .page{max-width:780px;margin:auto}
+  .foot{padding-top:9px}
+}
+@media(max-width:685px){
+  body{--bar:59px;--mat-radius:22px;--mat-control:12px}
+  .brand{font-size:15px;gap:8px}.brand svg{width:28px;height:28px}.brand .roman,.wide{display:none}
+  .engine{font-size:11px}.top .pair{gap:9px}.top [data-surface="ceramic"]{font-size:13px;min-height:36px;padding-inline:12px}
+  .top [data-surface="ceramic"] svg{width:17px}
+  .page{padding:23px 2px 16px}.heading{margin-bottom:17px;align-items:center}
+  .heading .sub{font-size:13px}
+  .model,.states,.gallery{grid-template-columns:1fr}
+  .model{gap:20px}.preview{gap:12px}
+  .editor,.state-card,.doc-card{padding:20px;gap:15px}.prints{gap:8px}
+  .field textarea{min-height:100px;height:100px}
+  .field input,.field textarea{padding:8px 11px;font-size:16px}
+  .actions button{font-size:14px;min-height:42px}
+  .actions{gap:8px}.sep{padding-top:14px}
+  .panel{gap:12px;padding:16px}
+  .panel .choices button{padding:0 4px;font-size:13px;min-height:35px}
+  .swatches{width:57%;gap:7px}.theme-block .custom{gap:0}.theme-block .custom span{display:none}
+  .panel .theme-block{gap:8px}.theme-block .between{gap:6px}
+  .panel .heading h2{font-size:16px}.panel .text-btn{min-height:27px}
+  .controls{gap:5px}
+  .foot{padding-top:7px}
+  .dock{--mat-track:33px;--mat-inset:5px}.dock button{min-height:55px}
+  .dense-row{gap:10px;padding:13px 14px;min-height:80px}.dense-row .num{font-size:17px;min-width:20px}
+  .dense-row img{width:59px}.dense-row .type,.dense-row small{font-size:12px}
+  .dense-row strong{font-size:14px}.dense-row svg{display:none}
+  .list-head{padding-bottom:12px}.list-head .choices{width:min(225px,74%)}
+  .list-head .choices button{padding:0 5px}
+  .doc-line{align-items:start}.doc-line span{width:54%}
+  .art{--mat-inset:10px}
+  .hint{font-size:12px}.entry .tag{font-size:12px}
+}
+@media(max-width:365px){.top .engine{display:none}.model .entry{flex-wrap:wrap}.dense-row .num{display:none}.panel{gap:9px}.panel .swatches{width:59%;gap:5px}.editor,.state-card{padding:17px}.sub{font-size:12px}}
+@media(max-height:560px) and (orientation:landscape){body{--bar:49px}.foot{padding-top:3px}.dock{--mat-track:26px;--mat-inset:3px}.dock button{min-height:40px;flex-direction:row}.dock button svg{height:18px}.side,.page{padding-top:12px}}
+</style>
+</head>
+<body data-surface="canvas" data-mode="light" data-material="glass">
+<div class="shell">
+  <header class="top">
+    <div class="pair brand">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><g transform="rotate(38 17 17)"><ellipse rx="10" ry="15" cx="13" cy="17"/><ellipse rx="10" ry="15" cx="21" cy="17"/></g></svg>
+      光学工作台 <span class="roman" lang="en">Optical Glass</span>
+    </div>
+    <div class="pair">
+      <span class="engine" id="engine" role="status"></span>
+      <button data-surface="ceramic" id="appearance" aria-controls="side" aria-expanded="true" aria-label="设置 · 外观">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h10m5 0h3M3 17h3m5 0h10"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg>
+        外观
+      </button>
+    </div>
+  </header>
+  <div class="stage">
+    <main id="main" tabindex="-1" aria-label="工作台内容">
+      <section class="page" data-page="edit" aria-labelledby="work-title">
+        <div class="heading"><div><h1 id="work-title">沿岸手记</h1><p class="sub">海景版画集 · 第 <span id="page-num">1</span> 幅，共 6 幅</p></div>
+          <button class="text-btn" data-go="gallery">查看画廊 <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="model">
+          <section class="editor" data-surface="glass-card" aria-label="作品信息">
+            <div class="title-row"><h3>作品信息</h3><small id="saved" role="status">本机草稿</small></div>
+            <label class="field">作品名<input id="name" data-surface="inset" autocomplete="off" maxlength="45" placeholder="给这幅画起个名字"></label>
+            <label class="field"><span class="between">展签 <small id="length"></small></span>
+              <textarea id="note" data-surface="inset" maxlength="240" rows="4" placeholder="写一段展签"></textarea>
+            </label>
+            <div class="format"><label id="format-label">排版</label><div class="choices slim" data-glass-group id="format" role="group" aria-labelledby="format-label">
+              <button data-value="cn" aria-pressed="true">中文</button><button data-value="both" aria-pressed="false">双语标题</button>
+            </div></div>
+            <div class="entry sep"><button class="text-btn" id="reset-note">还原</button><div class="actions">
+              <button data-surface="ceramic" id="export">导出</button><button data-surface="ceramic" data-primary id="save">保存草稿</button>
+            </div></div>
+          </section>
+          <div class="preview">
+            <div id="hero"></div>
+            <div class="data-line"><strong id="caption"></strong><small>SVG · 900 × 600</small></div>
+            <p id="description" class="description"></p>
+            <div class="prints" id="thumbs" role="group" aria-label="切换版画"></div>
+          </div>
+        </div>
+      </section>
+      <section class="page" data-page="gallery" hidden>
+        <div class="heading"><div><h1>版画陈列</h1><p class="sub">点画面看原作，点「编辑展签」回到工作台。</p></div></div>
+        <div class="gallery" id="gallery"></div>
+      </section>
+      <section class="page list-view" data-page="list" hidden>
+        <div class="heading"><div><h1>印刷清单</h1><p class="sub">50 张样张 · 切换右侧显示的信息</p></div></div>
+        <div class="between list-head"><label id="column-label">显示项</label><div class="choices" data-glass-group data-surface="glass-lens" id="column" role="group" aria-labelledby="column-label">
+          <button data-value="paper" aria-pressed="true">纸张</button><button data-value="size" aria-pressed="false">尺寸</button><button data-value="tone" aria-pressed="false">色调</button>
+        </div></div>
+        <div id="rows" tabindex="0" aria-label="50 张样张" role="region"></div>
+      </section>
+      <section class="page" data-page="states" hidden>
+        <div class="heading"><div><h1>操作与状态</h1><p class="sub">按住、横拖或用键盘操作。下列状态用于试验，不会提交任务。</p></div></div>
+        <div class="states">
+          <section class="state-card" data-surface="glass-card">
+            <h3>操作反馈</h3>
+            <div class="between"><span>显示印刷尺寸</span><div class="demo-switch"><button data-surface="ceramic" id="switch" role="switch" aria-label="显示印刷尺寸" aria-checked="true"></button></div></div>
+            <div class="between" id="size-row"><span class="muted">当前作品</span><strong>30 × 20 cm</strong></div>
+            <div class="pair"><button data-surface="ceramic" id="loading" data-primary aria-busy="false">试播等待状态</button><button data-surface="ceramic" disabled>已锁定</button></div>
+            <p class="muted" id="load-state" role="status">再次轻点可停止。</p>
+          </section>
+          <section class="state-card" data-surface="glass-card"><h3>印前检查</h3>
+            <div class="signal-table">
+              <div><span>色彩空间</span><span data-state="success" data-signal>已校准</span></div>
+              <div><span>纸张规格</span><span data-state="warning" data-signal>待核对</span></div>
+              <div><span>导出目标</span><span data-state="danger" data-signal>目录不可用</span></div>
+            </div>
+            <div class="actions"><button id="more" data-surface="ceramic" aria-haspopup="dialog" aria-controls="popover">更多操作</button><button data-surface="ceramic" data-primary data-export>导出设置</button></div>
+          </section>
+          <section class="state-card" data-surface="glass-card"><h3>镜片拉伸</h3>
+            <div class="choices" data-glass-group id="elastic" aria-label="拖曳弹性" role="group">
+              <button data-value="firm" aria-pressed="false">较硬</button><button data-value="soft" aria-pressed="true">较软</button><button data-value="fluid" aria-pressed="false">极软</button>
+            </div><p class="muted">选好后，按住底栏镜片拖向邻项，松手才切换页面。按 Esc 或拖到轨道外松手可取消。</p>
+          </section>
+          <section class="state-card" data-surface="glass-card"><h3>层级焦点</h3><p class="muted">打开底部面板，再进入确认窗口。每次按 Esc 只关闭最上面一层。</p>
+            <div class="actions"><button data-surface="ceramic" data-export>打开底部面板</button></div>
+          </section>
+        </div>
+      </section>
+      <section class="page" data-page="guide" hidden>
+        <div class="heading"><div><h1>材质索引</h1><p class="sub">每项都能在这个工作台中找到对应的实例。</p></div></div>
+        <div class="states">
+          <section class="doc-card" data-surface="glass-card"><h3>材质与场景</h3><div id="roles"></div></section>
+          <section class="doc-card" data-surface="glass-card">
+            <h3>当前路径</h3><p id="engine-detail"></p>
+            <div class="signal-table"><div>内层圆角 <code id="inner"></code></div><div>输出缓冲 <code id="buffer"></code></div><div>活动面 <code id="planes"></code></div></div>
+            <p class="muted">亮暗、色相、材质和光线在右上角「外观」里调整。实体模式保留布局、键盘操作和选中项。</p>
+            <button data-surface="ceramic" id="retest">重新读取尺寸</button>
+          </section>
+        </div>
+      </section>
+    </main>
+    <aside class="side" id="side" aria-label="设置 · 外观">
+      <section class="panel" data-surface="glass-card">
+        <div class="heading"><h2>设置 · 外观</h2><button id="reset-config" class="text-btn">恢复初始</button></div>
+        <div class="controls"><span id="mat-label">材质</span><div class="choices" data-glass-group id="material" role="group" aria-labelledby="mat-label">
+          <button data-value="glass" aria-pressed="true">玻璃</button><button data-value="solid" aria-pressed="false">实体</button>
+        </div></div>
+        <div class="controls"><span id="mode-label">明暗</span><div class="choices" data-glass-group id="mode" role="group" aria-labelledby="mode-label">
+          <button data-value="light" aria-pressed="true">亮色</button><button data-value="dark" aria-pressed="false">暗色</button>
+        </div></div>
+        <div class="controls theme-block">
+          <div class="between"><span class="label" id="theme-label">主题色 · 紫罗兰</span><label class="custom" title="自定义颜色"><span id="hex-text"></span><input type="color" id="custom" aria-label="自定义主题色"></label></div>
+          <div class="swatches" id="swatches" role="group" aria-label="六种预设色">
+            <button data-name="中性灰" title="Neutral · 中性灰" aria-label="Neutral · 中性灰" data-value="#70717b"></button>
+            <button data-name="鼠尾草" title="Sage · 鼠尾草" aria-label="Sage · 鼠尾草" data-value="#5d7350"></button>
+            <button data-name="紫罗兰" title="Purple · 紫罗兰" aria-label="Purple · 紫罗兰" data-value="#8053bf"></button>
+            <button data-name="玫瑰" title="Rose · 玫瑰" aria-label="Rose · 玫瑰" data-value="#c7407b"></button>
+            <button data-name="钴蓝" title="Blue · 钴蓝" aria-label="Blue · 钴蓝" data-value="#325bd2"></button>
+            <button data-name="琥珀" title="Amber · 琥珀" aria-label="Amber · 琥珀" data-value="#b37015"></button>
+          </div>
+        </div>
+        <div class="controls sep"><div class="between"><label for="angle">入射角</label><output id="angle-out" for="angle"></output></div><input type="range" id="angle" min="-85" max="85" step="1"></div>
+        <div class="controls"><div class="between"><label for="intensity">光强</label><output id="intensity-out" for="intensity"></output></div><input type="range" id="intensity" min="0" max="135" step="1"></div>
+        <p class="fineprint" id="preference-status"></p>
+      </section>
+    </aside>
+  </div>
+  <footer class="foot">
+    <nav class="dock" data-surface="glass-lens" data-glass-group aria-label="工作区">
+      <button aria-current="page" data-target="edit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/><path d="m11 13 1-4 7-7 3 3-7 7z"/></svg><span>编辑</span></button>
+      <button data-target="gallery"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="1.65"/><path d="m4 17 4-3 3 2 5-5 5 5"/></svg><span>画廊</span></button>
+      <button data-target="list"><svg viewBox="-2 -2 28 28" aria-hidden="true"><g transform="translate(0 1)"><rect x="4" y="3" width="16" height="17" rx="3"/><path d="M8 8h8M8 12h8M8 16h4"/></g></svg><span>清单</span></button>
+      <button data-target="states"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="2,12 7,12 10,5 14,19 17,12 22,12"/></svg><span>状态</span></button>
+      <button data-target="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-6 12 12)"><path d="m3 7 9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4"/></g></svg><span>材质</span></button>
+    </nav>
+  </footer>
+</div>
+<dialog id="export-sheet" class="bottom-sheet" data-surface="glass-sheet" aria-labelledby="export-title">
+  <div class="dialog-content">
+    <div class="between"><h2 id="export-title">导出作品</h2><button class="icon-btn" aria-label="关闭导出面板" data-close>✕</button></div>
+    <p id="export-name"></p><div class="choices" id="filetype" data-glass-group role="group" aria-label="导出格式">
+      <button data-value="svg" aria-pressed="true">SVG 原作</button><button data-value="txt" aria-pressed="false">展签文本</button>
+    </div>
+    <p class="muted" id="file-note"></p><div class="actions"><button data-surface="ceramic" data-close>取消</button><button id="review" data-surface="ceramic" data-primary>确认格式</button></div>
+  </div>
+</dialog>
+<dialog id="confirm" data-surface="glass-sheet" aria-labelledby="confirm-title">
+  <div class="dialog-content">
+    <div class="between"><h2 id="confirm-title">检查导出内容</h2><button class="icon-btn" aria-label="关闭确认窗口" data-close>✕</button></div>
+    <dl><dt>文件名</dt><dd id="filename"></dd><dt>大小</dt><dd id="filesize"></dd></dl>
+    <div class="actions"><button data-surface="ceramic" data-close>返回修改</button><button data-surface="ceramic" data-primary id="download">下载文件</button></div>
+  </div>
+</dialog>
+<dialog id="viewer" class="photo" data-surface="glass-sheet" aria-labelledby="photo-title">
+  <div class="dialog-content"><div class="between"><h2 id="photo-title"></h2><button class="icon-btn" aria-label="关闭原作" data-close>✕</button></div><div data-surface="frame"><img id="photo" alt=""></div></div>
+</dialog>
+<dialog id="popover" data-surface="glass-sheet" aria-label="更多操作">
+  <div class="dialog-content"><div class="between"><h3>更多操作</h3><button class="icon-btn" aria-label="关闭更多操作" data-close>✕</button></div>
+    <button data-surface="ceramic" id="show-gallery">浏览版画</button><button data-surface="ceramic" id="show-sheet">打开导出设置</button>
+  </div>
+</dialog>
+<script src="optical-glass/optical-glass.js"></script>
+<script>
+(() => {
+  'use strict';
+  const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+  const root=document.body;
+  const prefKey='gallery-glass:appearance:1';
+  const defaults={material:'glass',mode:'light',accent:$('#swatches button:nth-child(3)').dataset.value,
+    angle:27,intensity:100,elastic:'soft'};
+  function read(key) {
+    try { return JSON.parse(localStorage.getItem(key)||'null') || {}; }
+    catch { return {}; }
+  }
+  function store(key,value) {
+    try { localStorage.setItem(key,JSON.stringify(value)); return true; }
+    catch { return false; }
+  }
+  const saved=read(prefKey);
+  const config={...defaults};
+  if(['light','dark'].includes(saved.mode)) config.mode=saved.mode;
+  if(['glass','solid'].includes(saved.material)) config.material=saved.material;
+  if(['firm','soft','fluid'].includes(saved.elastic)) config.elastic=saved.elastic;
+  if(/^#[\da-f]{6}$/i.test(saved.accent)) config.accent=saved.accent;
+  if(Number.isFinite(saved.angle)) config.angle=Math.max(-85,Math.min(85,saved.angle));
+  if(Number.isFinite(saved.intensity)) config.intensity=Math.max(0,Math.min(135,saved.intensity));
+
+  // Six original vector prints. They are ordinary image assets, never shader inputs.
+  const works=[
+    ['汐见台','The Last Ferry','暮色落在两座海岬之间。最后一班渡船正驶出湾口，船尾一道白痕，把橙红的倒影分成两半。','暮橙'],
+    ['月下泊','Moon Anchorage','海低下去，月亮从远山上升起。三只小帆停在潮线以内。','月蓝'],
+    ['晴岚','Clearing Mist','岛后有一片刚散开的雾，远处的雪顶比海平面上方的云更白。','雾青'],
+    ['灯台以南','South of the Light','风从岸边掠过。白塔从一小片石崖上探出，安静地守着航道。','浅赭'],
+    ['赤帆','Red Sails','午后的海面只剩下两道红帆。远岸的桥在帆间时隐时现。','陶红'],
+    ['远岛雨线','Distant Rain','一场雨越过小岛。落日把云底照亮，海鸟从雨幕前面飞回岸上。','深灰']
+  ];
+  const plates=[
+    ['#f9ceb0','#ffeabc','#f47742','#be7568','#824b56','#443b50','#23293b','#40546b','#ffb062','#fff5d7'],
+    ['#294660','#809ab4','#f9f2d1','#466379','#374864','#24324a','#141e34','#284767','#9ec2ca','#e5e2cf'],
+    ['#9dc8c7','#f5edcd','#fff3da','#7eaba6','#518586','#285963','#153945','#357982','#cee0c4','#f6f3d7'],
+    ['#c7d6ca','#f2dab1','#eb7141','#c59975','#946855','#475654','#263e42','#5e8a88','#ffd592','#fbf3d4'],
+    ['#e9dbc4','#fff2d5','#d45539','#c69e85','#9f7166','#595263','#312d38','#6b8d94','#e7d4ac','#fff3df'],
+    ['#7d8d9d','#e1aa85','#efa676','#a18d86','#676f7b','#3e5265','#243747','#4d6776','#f6c48f','#f1e9d2']
+  ];
+  const path=(d,fill)=>'<path fill="'+fill+'" d="'+d+'"/>';
+  const stroke=(d,c,w=2)=>'<path stroke="'+c+'" stroke-width="'+w+'" fill="none" stroke-linecap="round" d="'+d+'"/>';
+  function print(i) {
+    const [sky,haze,sun,far,middle,near,ink,sea,glint,white]=plates[i];
+    const sx=[591,335,729,614,214,496][i],sy=[230,142,124,236,181,248][i];
+    let s='<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">';
+    s+='<title>'+works[i][0]+'</title><defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="'+sky+'"/><stop offset="1" stop-color="'+haze+'"/></linearGradient><linearGradient id="w" x2="0" y2="1"><stop stop-color="'+sea+'"/><stop offset="1" stop-color="'+near+'"/></linearGradient></defs>';
+    s+='<rect width="900" height="600" fill="url(#s)"/><circle cx="'+sx+'" cy="'+sy+'" r="'+[85,67,44,77,57,83][i]+'" fill="'+sun+'"/>';
+    s+='<g opacity=".64">'+path('M43 139q54-16 95-8t80 4q35-8 80 7H43ZM492 78q59-15 86-6t75 5l54 6H477Z',haze)+path('M559 209q54-13 129-5l56-1q36 0 87 9H524Z',haze)+'</g>';
+    if(i===2) s+=path('M117 315 236 244 292 206 377 107 405 109 517 227 663 311Z',far)+path('M291 207 377 107 405 109 500 210 443 171 438 195 398 158 381 176 373 148 349 181 349 163Z',white);
+    if(i===5) {
+      s+=path('M0 0H900V144Q769 161 685 150T488 163Q385 182 284 159L0 208Z',middle);
+      for(let k=0;k<41;k++) s+=stroke('M'+(30+k*7)+' 160l-65 142',far,1.5);
+    }
+    s+=path('M0 288Q68 256 130 276T263 282Q324 237 380 266T507 302Q584 278 637 288T737 283Q838 237 900 265V345H0Z',far);
+    s+=path('M0 220 55 239 72 249 119 251 147 270 222 281 247 295 316 301 376 324 0 338Z',middle);
+    s+=path('M900 211 856 227 820 241 774 250 747 264 704 268 667 280 650 294 581 305 548 320 900 331Z',middle);
+    s+='<rect y="318" width="900" height="282" fill="url(#w)"/>';
+    for(let j=0;j<51;j++){
+      const a=sy/9+j*2.71,len=13+Math.abs(Math.sin(a)*52)+(j*.41),x=sx+Math.sin(j*3.87)*41-len*.5;
+      s+=path('M'+Math.round(x)+' '+(319+j*5)+'l'+Math.ceil(len)+' -1 7 2 -'+Math.ceil(len+8)+' 2Z',glint);
+    }
+    for(let j=0;j<19;j++) {
+      const x=(183*j+i*63)%874,y=343+(j*37)%228;
+      s+=stroke('M'+x+' '+y+'h'+(19+(j*37)%76),j%4===0?glint:middle,1.6);
+    }
+    if(i===4) {
+      s+=stroke('M28 321V239M156 332V214M469 320V221M838 319V212M0 288H900',near,4);
+      s+=stroke('M0 236Q83 298 156 214Q312 331 469 221Q661 320 838 212L900 241',near,3);
+    }
+    function sail(x,y,k,cloth) {
+      return '<g transform="translate('+x+' '+y+') scale('+k+')">'+path('M-31 0H31L19 9H-18Z',ink)+stroke('M0 0V-75',ink,2)+path('M-3-70V-5H-30Z',cloth)+path('M4-54 25-8H4Z',white)+'</g>';
+    }
+    if(i===0) {
+      s+=path('M564 397 213 426 407 403Z',glint)+path('M535 378H635L618 392H555Z',ink)+path('M548 366H608L620 378H541Z',white)+path('M560 356H590L602 366H555Z',white)+path('M560 359H587V363H559Z',ink);
+      for(let j=0;j<8;j++)s+=path('M'+(551+7*j)+' 370h5v4h-5z',near);
+      s+=stroke('M570 357v-17',ink);
+    } else if(i===1) s+=sail(240,447,.85,white)+sail(575,372,.56,white)+sail(725,390,.34,white);
+    else if(i===4) s+=sail(395,430,2.37,sun)+sail(629,385,1.64,sun);
+    else s+=sail(i===2?258:615,410,1.1,white);
+    const cliff=path('M900 229 866 243 835 245 811 253 801 267 774 277 751 307 717 311 688 331 617 340 586 351H900Z',near);
+    s+=i===3?'<g transform="translate(900 0) scale(-1 1)">'+cliff+'</g>':cliff;
+    if(i===3) s+=path('M85 270 96 134H123L135 278Z',white)+path('M94 160H125L128 191H91Z',sun)+path('M88 135V125H131V135ZM96 123V99H124V123Z',ink)+path('M100 103H120V119H100Z',white)+path('M89 98 110 82 131 98Z',sun)+stroke('M110 85V69',ink,3);
+    if(i!==3) s+=path('M0 136 45 167 60 173 82 210 121 222 145 253 173 258 192 276 216 280 258 305 271 335 299 345 335 351 398 374 218 371 188 393 0 414Z',near);
+    s+=path('M0 377 61 389 103 433 160 440 184 471 250 488 298 533 347 551 408 600H0Z',ink);
+    if(i%2===0) s+=path('M900 441 812 459 781 473 720 495 713 512 670 526 637 561 551 600H900Z',ink);
+    function pine(x,y,k) {
+      return '<g transform="translate('+x+' '+y+') scale('+k+')">'+stroke('M0 1Q-4-36 3-77T-4-148M0-48-31-74M1-62 38-97M3-99-27-117M-2-114 22-132',ink,5)+path('M-58-72Q-53-88-43-87Q-40-100-26-95Q-10-96-10-80L-7-70ZM12-94Q14-109 24-110Q33-128 43-112Q62-113 62-98ZM-52-114Q-51-127-37-129Q-28-145-15-133Q-6-133-2-117ZM-14-136Q-10-151 5-153Q18-169 28-151Q37-149 38-138Z',ink)+'</g>';
+    }
+    s+=pine(39,420,i%2?1.25:1.6)+pine(107,460,.86)+pine(171,491,.62);
+    if(i%2===0)s+=pine(845,483,1.02)+pine(788,514,.61);
+    for(let j=0;j<4;j++) s+=stroke('M'+(330+j*37)+' '+(148+Math.round(Math.sin(4*j)*23))+'q11-4 17 4q7-10 18-10',ink,2.7-j*.3);
+    return s+'</svg>';
+  }
+  const images=works.map((w,i)=>{
+    const blob=new Blob([print(i)],{type:'image/svg+xml;charset=utf-8'});
+    return {blob,url:URL.createObjectURL(blob)};
+  });
+  const pct=win=>win.matchMedia('(max-width:900px)');
+  const compact=pct(window);
+  let current=0,active='edit',noteMode='cn',format='svg',downloadable;
+  const errors=[], metrics={last:null,count:0,ms:0,status:null};
+  const drafts=works.map((w,i)=>{
+    const obj=read('gallery-glass:work:'+i);
+    return {name:typeof obj.name==='string'?obj.name:w[0],note:typeof obj.note==='string'?obj.note:w[2],mode:obj.mode==='both'?'both':'cn',saved:typeof obj.name==='string'};
+  });
+  const svgExpand='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>';
+  function frame(i,edit) {
+    const image=images[i];
+    return '<figure class="art" data-surface="frame"><button class="art-button" data-view="'+i+'" aria-label="查看原作：'+works[i][0]+'"><img width="900" height="600" alt="'+works[i][0]+'，海景版画" src="'+image.url+'"></button><figcaption data-frame-tools><span>'+works[i][0]+' · '+String(i+1).padStart(2,'0')+'</span>'+
+      (edit?'<button data-edit="'+i+'">编辑展签 ↗</button>':'<button data-view="'+i+'">'+svgExpand+'查看原作</button>')+'</figcaption></figure>';
+  }
+  function pressed(id,value) {
+    for(const button of $$('#'+id+' button')) {
+      const next=String(button.dataset.value===value);
+      if(button.getAttribute('aria-pressed')!==next)button.setAttribute('aria-pressed',next);
+    }
+  }
+  function updateCaption() {
+    $('#caption').textContent=($('#name').value.trim()||'未命名')+(noteMode==='both'?' / '+works[current][1]:'');
+    $('#description').textContent=$('#note').value;
+    $('#length').textContent=$('#note').value.length+' / 240';
+    $('#save').disabled=!$('#name').value.trim();
+    $('#export').disabled=$('#save').disabled;
+  }
+  function edit(i) {
+    current=i;
+    const d=drafts[current];
+    $('#hero').innerHTML=frame(i,false);
+    $('#name').value=d.name;$('#note').value=d.note;
+    $('#saved').textContent=d.saved?'已在本机保存':'本机草稿';
+    $('#saved').removeAttribute('data-state');
+    $('#page-num').textContent=i+1;
+    noteMode=d.mode;pressed('format',noteMode);
+    $('#thumbs').innerHTML=Array.from({length:5},(_,n)=>{
+      const j=(n+i)%works.length;
+      return '<button class="thumb" data-edit="'+j+'" aria-label="切换到 '+works[j][0]+'" aria-pressed="'+(i===j)+'"><img alt="" width="900" height="600" src="'+images[j].url+'"></button>';
+    }).join('');
+    updateCaption();
+  }
+  function change() {
+    Object.assign(drafts[current],{name:$('#name').value,note:$('#note').value,mode:noteMode,saved:false});
+    $('#saved').textContent='未保存';
+    $('#saved').dataset.state='warning';
+    updateCaption();
+  }
+  $('#name').oninput=$('#note').oninput=change;
+  $('#reset-note').onclick=()=>{
+    Object.assign(drafts[current],{name:works[current][0],note:works[current][2],mode:'cn',saved:false});
+    edit(current);change();
+  };
+  $('#save').onclick=()=>{
+    const d=drafts[current];
+    d.saved=store('gallery-glass:work:'+current,{name:d.name,note:d.note,mode:d.mode});
+    $('#saved').textContent=d.saved?'已在本机保存':'无法保存，可导出';
+    $('#saved').dataset.state=d.saved?'success':'danger';
+  };
+  const paper=['和纸','棉纸','竹纸'];
+  const size=['18 × 12 cm','30 × 20 cm','45 × 30 cm'];
+  function column(name) {
+    pressed('column',name);
+    $$('#rows .type').forEach((el,i)=>{el.textContent=name==='size'?size[(i+1)%3]:name==='tone'?works[i%6][3]:paper[i%3];});
+  }
+  function setup() {
+    $('#gallery').innerHTML=works.map((w,i)=>frame(i,true)).join('');
+    $('#rows').innerHTML=Array.from({length:50},(_,i)=>{
+      const j=i%works.length;
+      return '<button data-surface="glass-card" class="dense-row" data-view="'+j+'"><span class="num">'+String(i+1).padStart(2,'0')+'</span><img width="900" height="600" src="'+images[j].url+'" alt=""><span class="name"><strong>'+works[j][0]+'</strong><small>版次 '+(Math.floor(i/6)+1)+'</small></span><span class="type">'+paper[i%3]+'</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>';
+    }).join('');
+    const roles=[['画廊基底','随入射角变化的柔光'],['厚玻工作面','编辑面板、印刷清单'],['聚焦镜片','底栏、显示项、排版'],['磨砂浮面','导出、确认、查看原作'],['陶瓷与内槽','保存、开关、文本框'],['无损画框','版画及下方独立工具条'],['微反馈','等待、焦点、印前检查'],['几何与回退','切换实体，对照圆角']];
+    $('#roles').innerHTML=roles.map(([title,text],i)=>'<div class="doc-line"><strong>M'+i+' · '+title+'</strong><span>'+text+'</span></div>').join('');
+    for(const el of $$('#swatches button')) el.style.setProperty('--swatch',el.dataset.value);
+    edit(0);
+  }
+  function status(s) {
+    metrics.status=s;
+    const gpu=s.engine!=='css';
+    const reason=s.reason==='solid'?'已选择实体材质。':s.reason==='context-lost'?'图形上下文中断，恢复后自动重绘。':s.reason==='repeated-loss'?'图形上下文连续中断，本页保持实体。':['sustained-load','stalled'].includes(s.reason)?'持续负载过高，已转为实体。':s.reason.includes('(')?'系统辅助显示偏好优先，保留实体。':'此环境未能启用 WebGL，已使用实体。';
+    $('#engine').textContent=gpu?(s.engine==='webgl2'?'WebGL 2':'WebGL 1')+(s.quality?' · 节能':''):'CSS · 实体';
+    $('#engine-detail').textContent=gpu?'一张画布绘制背景光场和透明工作面。文字、图标和画作由浏览器原样显示。':reason;
+    $('#preference-status').textContent=gpu?'光线与主题随选随变，偏好保存在本机。':reason+' 光线设置将在玻璃模式生效。';
+    for(const e of [$('#angle'),$('#intensity')]) e.disabled=!gpu;
+  }
+  function readout() {
+    const last=metrics.last;
+    $('#buffer').textContent=metrics.status?.engine==='css'||!last?'纯 CSS':last.width+' × '+last.height;
+    $('#planes').textContent=metrics.status?.engine==='css'||!last?'0':last.painted+' / '+[16,10,6][last.quality];
+    $('#inner').textContent=getComputedStyle($('.dock button')).borderTopLeftRadius;
+  }
+  function selectPage(page) {
+    if(!$('.page[data-page="'+page+'"]'))return;
+    for(const button of $$('.dock button')) {
+      if(button.dataset.target===page)button.setAttribute('aria-current','page');
+      else button.removeAttribute('aria-current');
+    }
+    for(const section of $$('.page'))section.hidden=section.dataset.page!==page;
+    active=page;
+    $('#main').scrollTop=0;
+    if(page==='guide')readout();
+  }
+  function appearance(open) {
+    $('#side').hidden=!open;
+    $('.stage').classList.toggle('closed',!open);
+    $('#appearance').setAttribute('aria-expanded',String(open));
+  }
+  function applyConfig(save=true) {
+    root.dataset.mode=config.mode;root.style.setProperty('--mat-accent',config.accent);
+    pressed('material',config.material);pressed('mode',config.mode);
+    pressed('swatches',config.accent);pressed('elastic',config.elastic);
+    const choice=$('#swatches [aria-pressed="true"]');
+    $('#theme-label').textContent='主题色 · '+(choice?.dataset.name||'自选');
+    $('#custom').value=config.accent;$('#hex-text').textContent=config.accent.toUpperCase();
+    $('#angle').value=config.angle;$('#intensity').value=config.intensity;
+    $('#angle-out').textContent=config.angle+'°';$('#intensity-out').textContent=config.intensity+'%';
+    for(const el of $$('[data-glass-group]'))el.dataset.elastic=config.elastic;
+    if(api) {
+      api.setLight({angle:config.angle,intensity:config.intensity/100});
+      api.setMaterial(config.material);
+    } else root.dataset.material=config.material;
+    if(save && !store(prefKey,config)) $('#preference-status').textContent='当前会话生效，浏览器未允许本机保存。';
+  }
+  function show(id,origin) {
+    const dialog=$('#'+id);
+    dialog._origin=origin||document.activeElement;
+    if(dialog.showModal)dialog.showModal();
+    else dialog.setAttribute('open','');
+    if(id==='popover')placeMenu();
+    dialog.querySelector('button')?.focus({preventScroll:true});
+    return dialog;
+  }
+  function close(dialog) {
+    if(dialog.close)dialog.close();
+    else {dialog.removeAttribute('open');dialog._origin?.focus({preventScroll:true});}
+  }
+  for(const dialog of $$('dialog')) {
+    dialog.addEventListener('close',()=>{
+      if(dialog._origin?.isConnected && !dialog._origin.closest('[hidden],dialog:not([open])'))dialog._origin.focus({preventScroll:true});
+      dialog._origin=null;
+    });
+    dialog.addEventListener('click',e=>{
+      const r=dialog.getBoundingClientRect();
+      if(e.target===dialog && (e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))close(dialog);
+    });
+  }
+  function showPhoto(i,origin) {
+    $('#photo-title').textContent=works[i][0];$('#photo').src=images[i].url;$('#photo').alt=works[i][0];show('viewer',origin);
+  }
+  function filetype(value) {
+    format=value;
+    pressed('filetype',format);
+    $('#file-note').textContent=format==='svg'?'导出独立的矢量作品，不含展签和界面效果。':'导出当前标题与展签，保留换行。';
+  }
+  function exportSheet(origin) {
+    $('#export-name').textContent=$('#caption').textContent;
+    filetype(format);show('export-sheet',origin);
+  }
+  $('#review').onclick=()=>{
+    const blob=format==='svg'?images[current].blob:new Blob([$('#caption').textContent+'\n\n'+$('#note').value+'\n'],{type:'text/plain;charset=utf-8'});
+    const name=($('#name').value.trim()||'未命名').replace(/[\\/:*?"<>|]/g,'_')+'.'+format;
+    downloadable={blob,name};
+    $('#filename').textContent=name;$('#filesize').textContent=blob.size+' B';show('confirm',$('#review'));
+  };
+  $('#download').onclick=()=>{
+    const el=document.createElement('a'),url=URL.createObjectURL(downloadable.blob);
+    el.href=url;el.download=downloadable.name;el.click();
+    setTimeout(()=>URL.revokeObjectURL(url),5000);
+    close($('#confirm'));close($('#export-sheet'));
+  };
+  function placeMenu() {
+    const panel=$('#popover'), anchor=$('#more').getBoundingClientRect();
+    if(!panel.hasAttribute('open'))return;
+    const w=panel.offsetWidth,h=panel.offsetHeight;
+    const x=Math.max(14,Math.min(anchor.x+anchor.width/2-w/2,innerWidth-w-14));
+    const y=anchor.bottom+8+h<=innerHeight-14 ? anchor.bottom+8 : anchor.top-8-h;
+    panel.style.left=x+'px';panel.style.top=Math.max(14,Math.min(y,innerHeight-14-h))+'px';
+  }
+  window.addEventListener('resize',placeMenu);
+  $('#more').onclick=e=>show('popover',e.currentTarget);
+  $('#show-gallery').onclick=()=>{close($('#popover'));selectPage('gallery');};
+  $('#show-sheet').onclick=()=>{close($('#popover'));exportSheet($('#more'));};
+  $('#switch').onclick=e=>{
+    const checked=e.currentTarget.getAttribute('aria-checked')!=='true';
+    e.currentTarget.setAttribute('aria-checked',String(checked));$('#size-row').hidden=!checked;
+  };
+  $('#loading').onclick=e=>{
+    const el=e.currentTarget,busy=el.getAttribute('aria-busy')!=='true';
+    el.setAttribute('aria-busy',String(busy));el.textContent=busy?'正在准备…':'试播等待状态';
+    $('#load-state').textContent=busy?'正在试播，再次轻点可停止。':'已停止。';
+  };
+  $('#retest').onclick=()=>{api.refresh();readout();};
+  $('#appearance').onclick=()=>appearance($('#side').hidden);
+  $('#reset-config').onclick=()=>{Object.assign(config,defaults);applyConfig();};
+  $('#custom').oninput=e=>{config.accent=e.target.value;applyConfig();};
+  for (const id of ['angle','intensity']) $('#'+id).oninput=e=>{
+    config[id]=Number(e.target.value);
+    $('#'+id+'-out').textContent=config[id]+(id==='angle'?'°':'%');
+    api.setLight({angle:config.angle,intensity:config.intensity/100});
+    if(!store(prefKey,config))$('#preference-status').textContent='当前会话生效，浏览器未允许本机保存。';
+  };
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('button');
+    if(!b || b.disabled)return;
+    if(b.hasAttribute('data-close')){close(b.closest('dialog'));return;}
+    if(b.dataset.target || b.dataset.go){selectPage(b.dataset.target||b.dataset.go);return;}
+    if(b.hasAttribute('data-view')){showPhoto(Number(b.dataset.view),b);return;}
+    if(b.hasAttribute('data-edit')){edit(Number(b.dataset.edit));if(active!=='edit')selectPage('edit');return;}
+    if(b.id==='export'||b.hasAttribute('data-export')){exportSheet(b);return;}
+    const group=b.parentElement.id,v=b.dataset.value;
+    if(!v)return;
+    if(group==='format'){noteMode=v;pressed('format',v);change();return;}
+    if(group==='column'){column(v);return;}
+    if(group==='filetype'){filetype(v);return;}
+    if(['material','mode','swatches','elastic'].includes(group)){config[group==='swatches'?'accent':group]=v;applyConfig();}
+  });
+  if(compact.addEventListener)compact.addEventListener('change',()=>appearance(!compact.matches));
+  let api=null;
+  setup();appearance(!compact.matches);applyConfig(false);
+  api=OpticalGlass.mount(root,{
+    light:{angle:config.angle,intensity:config.intensity/100},
+    onStatus:status,
+    onFrame:f=>{metrics.last=f;metrics.count++;metrics.ms+=f.ms;if(active==='guide')readout();},
+    onError:message=>{errors.push(message);console.error(message);}
+  });
+  // Only the playground exposes these receipts; the library API has four operations.
+  window.playground={api,metrics,errors};
+})();
+</script>
+</body>
+</html>

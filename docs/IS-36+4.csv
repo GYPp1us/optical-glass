@@ -1,0 +1,41 @@
+﻿既有图谱ID,图谱控件,层级,复用方式,旧角色,覆盖表对应族,旧主矩阵出现次数,旧全量出现次数,新角色,接入约束
+choice.route,工作区主导航,3,singleton,choice,主路由,275,440,M2,常驻五项导航；底栏与侧栏换向，当前位置读 aria-current。
+choice.section,页内／来源分段,3,shared,choice,页内分段,82,142,M2,模式、作品、质量、来源各自一轨；宿主提交动作，轨道读选态。
+choice.compact,紧凑轨内选项,3,shared,tint,紧凑选项,258,306,M4 + M7,短轨保留槽与内角，默认不启用拖动镜片。
+choice.separate,无共享轨的离散选项,3,shared,tint,独立选择,461,592,M4 + M6,单选陶瓷按钮；独立项不读共享轨的内缩。
+choice.filter,二级筛选片,3,shared,tint,筛选条件,17,32,M4 + M6,次级标签只筛当前源，不改上层来源。
+choice.composition,说明式选项卡,3,local,tint,输入模式,10,10,M4 + M6,主副文案留在同一按钮，不在说明文字下重叠镜片。
+choice.color,主题色样,3,local,tint,精确色样,63,84,M0 + M6,原色样不受微染，颜色输入更新根令牌。
+nav.path,目录路径／侧树,3,kin,flat,路径与面包屑,99,111,M6,保留树与面包屑焦点，状态指向不同目录层级。
+nav.jump,详情页锚点,3,local,flat,页内跳转,12,21,M6,原生锚点，保留滚动定位。
+nav.stage,编排步骤捷径,3,local,tint,阶段导航,8,20,M4 + M6,待更新是状态而非第二种当前项。
+act.primary,主题主操作,3,shared,drop,主操作,44,72,M4 + M6,data-primary；等待转纯文字光带，业务控制重复提交。
+act.secondary,次要实面按钮,3,shared,plain,次操作,52,64,M4,实体辅操作；不改变文件选择权限。
+act.icon,图标按钮,3,shared,flat,图标操作,190,279,M6,保留原 SVG 与可访问名称，通过焦点环反馈。
+act.quiet,低强调文字操作,3,kin,flat,轻操作,120,190,M6,文字入口不套玻璃；对比按所在面核验。
+act.pill,小胶囊按钮,3,shared,plain,短按钮,31,40,M4 + M6,哑光短按钮；失败重试状态交给业务。
+act.viewer,看图器快捷工具,3,local,flat,看图工具,18,39,M5 + M6,深色工具条放在图像之外，留出真实高度。
+act.pipeline,编排命令按钮,3,kin,flat,编排命令,115,178,M4 + M6,拆分动作状态与选态，不将执行按钮变成导航。
+act.refadd,添加图片占位,3,kin,flat,增加参考图,20,29,M4,空位使用独立陶瓷动作，已有媒体另归 M5。
+form.text,文字／数值输入,3,kin,input,文本与数值,63,94,M4,内凹槽直接挂原生输入，不接管输入法和光标。
+form.search,带图标搜索框,3,local,input,搜索框,8,11,M4,保留 type=search 和清除动作；筛选条件另算。
+form.switch,独立开关,3,shared,tint,开关,109,151,M4,原生 role=switch 和 aria-checked 驱动滑块。
+form.step,数量步进器,3,shared,flat,步进器,95,125,M4 + M6,减、加、数字入口保留独立禁用状态。
+row.menu,菜单操作行,3,shared,flat,菜单项,46,73,M3 + M6,只给菜单外层厚磨砂，危险行留语义文字。
+row.setting,设置入口行,3,local,flat,设置行,254,338,M1 + M6,设置分组共用工作面，开关本身另归 M4。
+row.flat,摘要／目的地入口,3,kin,flat,平行列表行,35,50,M1 + M6,目的地、摘要共用分隔；只标明可操作一侧。
+row.disclosure,折叠／展开,3,kin,flat,展开与收起,76,103,M6,使用 summary 或 aria-expanded；光学不改开合。
+row.history,任务历史操作热区,3,local,flat,历史行,4,7,M1 + M6,不劫持长按或 Shift+F10，行内重试另处理。
+row.task,任务详情入口,3,local,flat,任务行,16,34,M1 + M6,长列表按可见预算保留工作面，其余回退 CSS。
+row.object,文件夹／模板卡入口,3,kin,carrier,对象条目,282,543,M1 + M5,目录可点卡以工作面承托，缩略图另为原生画框。
+row.stage,步骤卡的选择按钮,3,local,flat,阶段条目,40,64,M1 + M6,步骤选中与运行、更多、预览分别建态。
+media.preview,作品／缩略图预览,3,kin,image,预览入口,231,438,M5,原图直接 img/video，不叠工具按钮遮挡画幅。
+media.source,最近原图选择,3,local,image,来源缩略图,4,10,M5 + M6,作为选择输入而非默认打开预览。
+media.multi,独立多选勾,3,local,tint,多选媒体,80,182,M4 + M6,独立复选状态，禁止套互斥镜片。
+media.order,可排序参考项,3,local,image,参考图顺序,12,18,M5 + M6,保留拖拽与键盘排序，不注册导航拖动。
+media.remove,移除参考小钮,3,local,flat,移除媒体,14,22,M6,独立移除入口，不等同删除原图。
+row.avatar,头像入口,3,shared,image,账户头像,37,67,M5 + M6,账户入口和更换头像分别绑定，头像裁切由业务显式决定。
+extra.copy,增补,,,,文字与说明,4338,6561,M0 / M1 / M3,中性墨色，由上层工作面统一承托。
+extra.mask,增补,,,,遮光幕与点空白关闭,32,53,M3,遮光幕用原生 backdrop，点击范围由宿主控制。
+extra.plate,增补,,,,精确底图画布,6,6,M5,图像编辑画布永远不是光场采样源。
+extra.logs,增补,,,,可滚动日志,2,2,M1 + M4,长文本独立阅读区，保持原生滚动与复制。
